@@ -2,7 +2,7 @@
 
 **A infraestrutura de automação de deploy da Terabits.** Um push no GitHub testa, gera a imagem Docker, publica no GitHub Container Registry e coloca a aplicação no ar na VPS, com HTTPS, sem ninguém precisar entrar no servidor por SSH.
 
-O TeraHub não é um painel nem uma API: é a camada de infraestrutura que automatiza o caminho do commit até a aplicação rodando. Ele usa apenas ferramentas open source e o que a Terabits já usa (GitHub, GitHub Actions, Docker, Linux). É desenvolvido como Projeto Integrador por uma equipe de 5 pessoas, com entrega até **31/12/2026**.
+O TeraHub é a camada de infraestrutura que automatiza o caminho do commit até a aplicação rodando. Ele usa apenas ferramentas open source e o que a Terabits já usa (GitHub, GitHub Actions, Docker, Linux). É desenvolvido como Projeto Integrador por uma equipe de 5 pessoas, com entrega até **31/12/2026**.
 
 > **Status:** em fase inicial. O repositório ainda não tem os arquivos de infraestrutura. Este README descreve o que será construído e será atualizado com os comandos reais assim que existirem.
 
@@ -53,7 +53,6 @@ Hoje o deploy na Terabits é parcialmente manual e depende de quem tem acesso t�
 
 ### Fica de fora
 
-- Painel web (front-end) e API própria (back-end)
 - Kubernetes/K3s e vários servidores
 - Cofre de segredos dedicado (Vault ou Kubernetes Secrets)
 - Dashboards Prometheus + Grafana integrados
@@ -196,5 +195,5 @@ Todo trabalho nasce de um card no Trello e termina em um pull request revisado. 
 
 - O rollback volta a imagem, mas não reverte migrações de banco das aplicações.
 - Uma única VPS: sem alta disponibilidade.
-- Sem painel próprio: deploys, histórico e logs são vistos no GitHub.
+- Deploys, histórico e logs são acompanhados pelo GitHub.
 - Métricas apenas básicas (status e health check do container), sem histórico.
